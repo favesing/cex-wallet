@@ -16,7 +16,7 @@ export class RiskControlDB {
     // 使用绝对路径配置，从环境变量读取或使用默认路径
     this.dbPath = dbPath ||
       process.env.RISK_CONTROL_DB_PATH ||
-      path.join(process.cwd(), 'data/risk_control.db');
+      path.join(process.cwd(), 'risk_control.db');
 
     // 确保数据目录存在
     const dataDir = path.dirname(this.dbPath);

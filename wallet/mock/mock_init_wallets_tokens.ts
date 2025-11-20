@@ -18,9 +18,8 @@ const logger = {
   warn: (message: string, data?: any) => console.warn(`[WARN] ${message}`, data || '')
 };
 
-async function insertMockData() {
-  try {
-    // 0. 健康检查：确保 wallet 服务正在运行
+async function checkServiceHealth(){
+  // 0. 健康检查：确保 wallet 服务正在运行
     logger.info('检查 wallet 服务健康状态...');
     try {
       const healthCheckUrl = 'http://localhost:3000/health';
@@ -51,11 +50,16 @@ async function insertMockData() {
       logger.error('');
       logger.error('请确保 wallet 服务正在运行:');
       logger.error('  1. 打开新终端');
-      logger.error('  2. cd /Users/emmett/openspace_code/cex-wallet/wallet');
+      logger.error('  2. cd ~/cex-wallet/wallet');
       logger.error('  3. npm run dev');
       logger.error('');
       process.exit(1);
     }
+}
+
+async function insertMockData() {
+  try {
+    await checkServiceHealth();
 
     const dbGateway = getDbGatewayClient();
 
@@ -80,7 +84,7 @@ async function insertMockData() {
           });
           logger.info(`系统用户创建成功: ${user.username}`);
         } else {
-          logger.info(`系统用户已存在: ${user.username}`);
+          logger.info(`系统用··户已存在: ${user.username}`);
         }
       } catch (error) {
         logger.warn(`创建系统用户失败 (${user.username}):`, error);
@@ -159,8 +163,8 @@ async function insertMockData() {
           token_type: 'erc20',
           decimals: 18,
           is_native: true,
-          collect_amount: '100000000000000',
-          withdraw_fee: '100000000000000',
+          collect_amount: '100000000000000', 
+          withdraw_fee:   '100000000000000',
           min_withdraw_amount: '1000000000000000',
           status: 1
         });

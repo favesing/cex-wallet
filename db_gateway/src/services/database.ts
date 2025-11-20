@@ -40,16 +40,16 @@ export class DatabaseService {
   private async setupPragmas(): Promise<void> {
     if (!this.db) return;
 
-    const pragmas = [
-      'PRAGMA journal_mode=WAL',
-      'PRAGMA busy_timeout=30000',
-      'PRAGMA synchronous=NORMAL',
-      'PRAGMA cache_size=1000'
-    ];
+    // const pragmas = [
+    //   'PRAGMA journal_mode=WAL',
+    //   'PRAGMA busy_timeout=30000',
+    //   'PRAGMA synchronous=NORMAL',
+    //   'PRAGMA cache_size=1000'
+    // ];
 
-    for (const pragma of pragmas) {
-      await this.run(pragma);
-    }
+    // for (const pragma of pragmas) {
+    //   await this.run(pragma);
+    // }
   }
 
   private async initDatabase(): Promise<void> {

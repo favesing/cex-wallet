@@ -31,8 +31,8 @@ export class DbGatewayClient {
   private signer: Ed25519Signer;
   private riskControlClient = getRiskControlClient();
 
-  constructor(baseUrl: string = 'http://localhost:3003') {
-    this.baseUrl = baseUrl;
+  constructor(baseUrl?: string) {
+    this.baseUrl = baseUrl || process.env.DB_GATEWAY_URL || 'http://localhost:3003';
     this.signer = new Ed25519Signer(); // 使用环境变量中的私钥
   }
 

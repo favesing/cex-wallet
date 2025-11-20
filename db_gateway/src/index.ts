@@ -7,6 +7,7 @@ import { GatewayController } from './controllers/gateway';
 import { SignatureMiddleware } from './middleware/signature';
 import { logger } from './utils/logger';
 import { Ed25519Verifier } from './utils/crypto';
+import { DatabaseService } from './services/database';
 
 // 加载环境变量
 dotenv.config();
@@ -16,14 +17,13 @@ class DatabaseGatewayService {
   private port: number;
   private gatewayController: GatewayController;
   private signatureMiddleware: SignatureMiddleware;
-  private dbService: import('./services/database').DatabaseService;
+  private dbService: DatabaseService;
 
   constructor() {
     this.app = express();
     this.port = parseInt(process.env.PORT || '3003');
 
     // 创建共享的DatabaseService实例
-    const { DatabaseService } = require('./services/database');
     this.dbService = new DatabaseService();
 
     // 将 dbService 传递给 GatewayController 和 SignatureMiddleware
@@ -192,11 +192,10 @@ class DatabaseGatewayService {
     }
 
     this.app.listen(this.port, '0.0.0.0', () => {
-      logger.info('Database Gateway Service started', {
-        port: this.port,
-        nodeEnv: process.env.NODE_ENV || 'development',
-        pid: process.pid
-      });
+      console.log(`\n数据网关已启动`);
+      console.log(` 环境: ${process.env.NODE_ENV}, 端口: ${this.port}, PID: ${process.pid}`);
+      console.log(` 访问: http://localhost:${this.port} 查看API`);
+      console.log(` 健康检查: http://localhost:${this.port}/health`);
 
       // 验证配置
       const verifier = new Ed25519Verifier();
@@ -204,11 +203,10 @@ class DatabaseGatewayService {
       const hasScanKey = verifier.hasPublicKey('scan');
       const hasRiskKey = verifier.hasPublicKey('risk');
 
-      logger.info('Public key configuration', {
-        wallet: hasWalletKey ? 'configured' : 'missing',
-        scan: hasScanKey ? 'configured' : 'missing',
-        risk: hasRiskKey ? 'configured' : 'missing'
-      });
+      console.log(`公钥配置`);
+      console.log(` 钱包(wallet): ${hasWalletKey ? '已配置' : '缺失'}`);
+      console.log(` 扫块(scan): ${hasScanKey ? '已配置' : '缺失'}`);
+      console.log(` 风控(risk_control): ${hasRiskKey ? '已配置' : '缺失'}`);
 
       if (!hasWalletKey || !hasScanKey) {
         logger.warn('Some public keys are missing. Service will reject requests from modules without configured keys.');

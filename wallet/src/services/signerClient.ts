@@ -167,7 +167,7 @@ export class SignerClient {
           headers: {
             'Content-Type': 'application/json'
           },
-          timeout: 10000 // 10秒超时
+          //timeout: 10000 // 10秒超时
         }
       );
 

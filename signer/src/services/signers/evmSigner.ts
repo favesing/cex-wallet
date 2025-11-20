@@ -127,6 +127,7 @@ export async function signEvmTransaction(
   };
 }
 
+// 签名机使用 BIP39 密码保护 和 BIP32 BIP44 分层确定性派生来生成不同的账号
 export function deriveEvmAccountFromPath(
   mnemonic: string,
   password: string,

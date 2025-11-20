@@ -251,3 +251,15 @@ curl -X POST http://localhost:3001/api/signer/create \
 npm test
 ```
  
+
+## 数据库结构
+
+签名机数据库, 签名机内部需要保存已生成的账号信息，表名为 generatedAddresses
+| 字段名 | 类型 | 约束 | 说明 |
+|--------|------|------|------|
+| id | INTEGER | PRIMARY KEY AUTOINCREMENT | 主键ID |
+| address | TEXT | UNIQUE NOT NULL | 用户钱包地址，唯一 |
+| path | TEXT | | 私钥派生路径 |
+| index_value | INTEGER | | 派生路径中的索引值 |
+| chain_type | TEXT | NOT NULL | 地址类型：evm、btc、solana |
+| created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | 创建时间 |

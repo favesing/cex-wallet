@@ -6,6 +6,7 @@ import { internalRoutes } from './routes/internal';
 
 // API响应接口
 interface ApiResponse<T = any> {
+  success?: boolean;
   details?: unknown;
   message?: string;
   error?: string;
@@ -52,6 +53,7 @@ app.get('/', (req: Request, res: Response) => {
 // 健康检查路由
 app.get('/health', (req: Request, res: Response) => {
   const response: ApiResponse = { 
+    success: true,
     message: '服务健康',
     data: {
       timestamp: new Date().toISOString(),

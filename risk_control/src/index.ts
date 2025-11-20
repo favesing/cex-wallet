@@ -188,11 +188,10 @@ class RiskControlService {
     logger.info('Database connected successfully');
 
     this.app.listen(this.port, '0.0.0.0', () => {
-      logger.info('Risk Control Service started', {
-        port: this.port,
-        nodeEnv: process.env.NODE_ENV || 'development',
-        pid: process.pid
-      });
+      console.log(`\n风控已启动`);
+      console.log(` 环境: ${process.env.NODE_ENV}, 端口: ${this.port}, PID: ${process.pid}`);
+      console.log(` 访问: http://localhost:${this.port} 查看API`);
+      console.log(` 健康检查: http://localhost:${this.port}/health`);
 
       logger.info('Risk Control Public Key', {
         publicKey: this.riskService.getPublicKey(),

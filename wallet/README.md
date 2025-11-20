@@ -1,13 +1,12 @@
 # CEX钱包系统 - 主模块
 
 CEX钱包系统的主模块，提供钱包管理 API：
+
 1. 为用户创建钱包（通过调用 Signer 模块生成钱包地址，并将钱包信息存储到数据库中。）
 2. 获取用户的余额
 
-
 [数据库设计](./database.md)
 [API 接口说明](../API_USAGE.md)
- 
 
 ## 技术栈
 
@@ -16,7 +15,6 @@ CEX钱包系统的主模块，提供钱包管理 API：
 - **Express.js** - Web应用框架
 - **SQLite3** - 轻量级数据库
 - **Axios** - HTTP客户端（用于调用 Signer 模块）
-
 
 ## 安装依赖
 
@@ -27,6 +25,7 @@ npm install
 ## 环境配置
 
 创建 `.env` 文件：
+
 ```bash
 # Signer 模块基础 URL (必需)
 SIGNER_BASE_URL=http://localhost:3001
@@ -40,12 +39,15 @@ PORT=3000
 ## 开发环境
 
 ### 启动开发服务器
+
 ```bash
 npm run dev
 ```
+
 服务器将在 `http://localhost:3000` 启动
 
 ### 监听模式（自动重启）
+
 ```bash
 npm run dev:watch
 ```
@@ -53,15 +55,17 @@ npm run dev:watch
 ## 生产环境
 
 ### 编译TypeScript
+
 ```bash
 npm run build
 ```
 
 ### 启动生产服务器
+
 ```bash
 npm start
 ```
- 
+
 ## 启动服务器
 
 在运行测试之前，需要先启动服务器：
@@ -114,5 +118,3 @@ curl http://localhost:3000/api/user/withdraw/123
 # 查询用户余额（如果拒绝）
 curl  http://localhost:3000/api/user/balance
 ```
-
-

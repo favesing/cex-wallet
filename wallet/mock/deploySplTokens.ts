@@ -10,7 +10,10 @@
  */
 
 import { Connection, Keypair, PublicKey } from '@solana/web3.js';
-import { createMint, mintTo, getOrCreateAssociatedTokenAccount, TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID } from '@solana/spl-token';
+import { 
+  createMint, mintTo, getOrCreateAssociatedTokenAccount, TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID 
+
+} from '@solana/spl-token';
 import * as fs from 'fs';
 import * as path from 'path';
 

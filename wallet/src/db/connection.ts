@@ -8,7 +8,8 @@ export class DatabaseConnection {
 
   constructor(dbPath?: string) {
     // Use WALLET_DB_PATH from environment or default to db_gateway/wallet.db
-    this.dbPath = dbPath || process.env.WALLET_DB_PATH || '';
+    this.dbPath = dbPath || process.env.WALLET_DB_PATH || "";
+    this.dbPath = path.resolve(this.dbPath);
   }
 
   // 连接数据库

@@ -104,8 +104,10 @@ async function initializeService() {
     
     // 启动服务器
     app.listen(PORT, () => {
-      console.log(`\n签名器服务器运行在端口 ${PORT}`);
-      console.log(`访问 http://localhost:${PORT} 查看API`);
+      console.log(`\n签名服务已启动`);
+      console.log(` 环境: ${process.env.NODE_ENV}, 端口: ${PORT}, PID: ${process.pid}`);
+      console.log(` 访问: http://localhost:${PORT} 查看API`);
+      console.log(` 健康检查: http://localhost:${PORT}/health`);
     });
     
   } catch (error) {
